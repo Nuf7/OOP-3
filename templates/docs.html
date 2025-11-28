@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🎬 FilmApp</div>
+            <ul>
+                <li><a href="{{ url_for('movies_page') }}">Forside</a></li>
+                <li><a href="{{ url_for('docs') }}">Dokumentation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="docs-title">Dokumentation</h1>
+
+        <!-- Teknologier -->
+        <section style="margin-top: 40px;">
+            <h2>🔧 Teknologier jeg har anvendt i projektet</h2>
+            <ul>
+                <li>
+                    <strong>Python</strong> – Sproget jeg har brugt til at skrive hele koden.
+                </li>
+                <li>
+                    <strong>Flask</strong> – Et webframework, som håndterer <em>routes</em>, <em>requests</em> og rendering af HTML-templates.
+                </li>
+                <li>
+                    <strong>SQLite</strong> – Databasen jeg bruger til at gemme filmdata (titel, genre, instruktør, år).  
+                    Den er filbaseret (<code>Movies.db</code>) og derfor nem at bruge i små projekter.
+                </li>
+                <li>
+                    <strong>Jinja2</strong> – Templating engine, som Flask bruger til at indsætte Python-data i HTML.  
+                    Eksempel: <code>&#123;&#123; movie.title &#125;&#125;</code> viser en films titel i tabellen.
+                </li>
+                <li>
+                    <strong>HTML5</strong> – Bruges til at strukturere mine sider (forside, filmoversigt, dokumentation).
+                </li>
+                <li>
+                    <strong>CSS</strong> – Giver styling til appen (layout, farver, knapper, tabeller).
+                </li>
+            </ul>
+        </section>
+
+        <!-- Funktionalitet -->
+        <section style="margin-top: 40px;">
+            <h2>⚙️ Funktionalitet jeg har implementeret</h2>
+            <ul>
+                <li>
+                    Jeg har lavet søgning på tværs af film efter titel, genre, instruktør og år.  
+                    <br><em>Sådan virker det:</em> Flask modtager søgeteksten via en GET-request, og med SQLite kører jeg en SQL-forespørgsel med 
+                    <code>LIKE</code> på alle kolonner i databasen.  
+                    Eksempel: hvis jeg søger på <code>action</code>, så finder appen både film med genre = "Action", 
+                    titel som indeholder "Action" og endda instruktører eller årstal, hvor ordet indgår.  
+                    Det er <strong>kombinationen af Flask, SQLite og Jinja2</strong>.
+                </li>
+                <br>
+                <li>
+                    Jeg har lavet en formular, hvor jeg kan tilføje nye film til databasen.  
+                    <br><em>Sådan virker det:</em> Brugeren udfylder felter for titel, genre, instruktør og år. Flask henter dataene via en POST-request 
+                    og indsætter dem i databasen med en <code>INSERT INTO</code> SQL-forespørgsel. Når databasen er opdateret, bliver brugeren automatisk sendt tilbage til filmoversigten.
+                </li>
+                <br>
+                <li>
+                    Jeg har sat Jinja2 op, så søgeresultater bliver vist dynamisk fra databasen.  
+                    <br><em>Sådan virker det:</em> Flask sender data fra databasen til min HTML-side, og Jinja2 skaber tabellen ved at iterere over listen af film.  
+                    Eksempel: <code>{% for movie in movies %} ... {% endfor %}</code> gør, at alle film i resultatlisten vises automatisk som rækker i tabellen.
+                </li>
+                <br>
+                <li>
+                    Jeg har tilføjet en besked, der viser “Resultat ikke fundet”, hvis ingen film matcher søgningen.  
+                    <br><em>Sådan virker det:</em> Flask tjekker, om resultatlisten er tom. Hvis den er tom, sender jeg en besked videre til HTML-filen, 
+                    hvor Jinja2 viser teksten i stedet for tabellen.
+                </li>
+                <br>
+                <li>
+                    Jeg har opdelt appen i flere sider: <em>Forside</em> og <em>Dokumentation</em>.  
+                    <br><em>Sådan virker det:</em> Flask håndterer flere routes (<code>@app.route()</code>) og hver af dem har deres egen HTML-template.
+                    Det gør, at projektet er mere overskueligt og nemt at navigere rundt i.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Projektstruktur -->
+        <section style="margin-top: 40px;">
+            <h2>📂 Projektstruktur</h2>
+            <pre>
+project/
+│── app.py              # Flask applikationen
+│── Movies.db           # SQLite database
+│── templates/
+│   ├── index.html       # Forside
+│   ├── films.html       # Filmoversigt + søgning
+│   ├── docs.html        # Dokumentation
+│── static/
+    ├── style.css        # Styling
+    └── script.js        # (valgfrit JS)
+            </pre>
+        </section>
+
+        <!-- Sådan kører du projektet -->
+        <section style="margin-top: 40px;">
+            <h2>🚀 Sådan kører jeg projektet</h2>
+            <ol>
+                <li>Jeg installerer Flask med <code>pip install flask</code>.</li>
+                <li>Jeg starter serveren med <code>python app.py</code>.</li>
+                <li>Jeg åbner browseren på <code>http://127.0.0.1:8080</code>.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Min Film App</p>
+    </footer>
+</body>
+</html>

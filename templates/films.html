@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🎬 FilmApp</div>
+            <ul>
+                <li><a href="{{ url_for('movies_page') }}">Forside</a></li>
+                <li><a href="{{ url_for('docs') }}">Dokumentation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>{{ title }}</h1>
+
+        <!-- Søgefelt -->
+        <section class="search">
+            <form method="get" action="{{ url_for('movies_page') }}">
+                <input type="text" name="search" placeholder="Søg efter film..." value="{{ search }}">
+                <button type="submit" class="btn">🔍 Søg</button>
+            </form>
+        </section>
+
+        <!-- Film tabel -->
+        <section class="movies">
+            {% if movies %}
+            <table id="moviesTable">
+                <thead>
+                    <tr>
+                        <th>Titel</th>
+                        <th>Genre</th>
+                        <th>Instruktør</th>
+                        <th>År</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for movie in movies %}
+                    <tr>
+                        <td>{{ movie.title }}</td>
+                        <td>{{ movie.genre }}</td>
+                        <td>{{ movie.director }}</td>
+                        <td>{{ movie.year }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% elif search %}
+            <p class="no-results">❌ Resultat ikke fundet</p>
+            {% endif %}
+        </section>
+
+        <!-- Tilføj film -->
+        <section class="add-movie">
+            <h2>Tilføj ny film</h2>
+            <form action="{{ url_for('add_movie') }}" method="post">
+                <input type="text" name="title" placeholder="Titel" required>
+                <input type="text" name="genre" placeholder="Genre" required>
+                <input type="text" name="director" placeholder="Instruktør" required>
+                <input type="number" name="year" placeholder="År" required>
+                <button type="submit" class="btn">➕ Tilføj</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Min Film App</p>
+    </footer>
+</body>
+</html>

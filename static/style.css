@@ -1,0 +1,264 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: #eee;
+    line-height: 1.6;
+}
+
+/* Navigation */
+header nav {
+    background: #0d1b2a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+header nav .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #00d4ff;
+}
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+header nav ul li a {
+    color: #eee;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+header nav ul li a:hover {
+    color: #00d4ff;
+}
+
+/* Main card */
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Generelle H1 (fx Filmoversigt) */
+h1 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #00d4ff;
+}
+
+/* Dokumentationsside H1 */
+.docs-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #00d4ff;
+    display: inline-block;
+    padding-bottom: 6px;
+    text-align: left;
+    color: #00d4ff;
+}
+
+/* Search */
+.search {
+    margin-bottom: 20px;
+    text-align: center;
+}
+.search input {
+    width: 50%;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    outline: none;
+    background: #1b263b;
+    color: white;
+    text-align: center;
+}
+.search input::placeholder {
+    color: #aaa;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+table th, table td {
+    padding: 14px;
+    text-align: left;
+}
+table th {
+    background: #1b263b;
+    color: #00d4ff;
+}
+table tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+}
+table tr:hover {
+    background: rgba(0,212,255,0.2);
+    cursor: pointer;
+}
+
+/* Add Movie Form */
+.add-movie {
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.add-movie h2 {
+    margin-bottom: 15px;
+    color: #00d4ff;
+}
+.add-movie form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.add-movie input {
+    flex: 1;
+    min-width: 150px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #1b263b;
+    color: white;
+}
+.add-movie button {
+    padding: 10px 15px;
+    background: #00d4ff;
+    color: #0d1b2a;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.add-movie button:hover {
+    background: #00a3cc;
+}
+
+/* Scroll button */
+#scrollTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00d4ff;
+    color: #0d1b2a;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+#scrollTopBtn:hover {
+    background: #00a3cc;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #0d1b2a;
+    color: #aaa;
+    margin-top: 30px;
+    border-radius: 0 0 15px 15px;
+}
+
+button.btn {
+    background-color: #00a3cc;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+button.btn:hover {
+    background-color: #00a3cc;
+}
+
+.no-results {
+    color: red;
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* === Dokumentationsside === */
+section {
+    margin-top: 40px;
+}
+
+section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #eee;
+}
+
+ul, ol {
+    margin-left: 25px;
+    margin-bottom: 15px;
+}
+
+code {
+    background: #1b263b;
+    color: #00d4ff;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 0.95em;
+    font-family: monospace;
+}
+
+pre {
+    background: #0d1b2a;
+    color: #eee;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    border: 1px solid rgba(0,212,255,0.2);
+}
+
+/* Styling til nummererede steps */
+ol {
+    list-style: none;        /* fjern standard 1. 2. 3. */
+    counter-reset: custom-counter;
+    margin-left: 0;          /* nulstil margin */
+    padding-left: 0;
+}
+
+ol li {
+    counter-increment: custom-counter;
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 45px; /* plads til cirklen */
+}
+
+ol li::before {
+    content: counter(custom-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #00d4ff;
+    color: #0d1b2a;
+    font-weight: bold;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
